@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>ZANUM | Interview Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@300;400;700;900&family=Bebas+Neue&family=Noto+Sans+JP:wght@300;400;600;700&family=Noto+Sans:wght@300;400;600;700&family=Noto+Sans+Myanmar:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+
+<!-- ===================================================
+     START SCREEN
+=================================================== -->
+<div id="screen-start">
+  <div class="start-grid"></div>
+  <div class="start-radial"></div>
+  <div class="start-ring"></div>
+  <div class="start-ring"></div>
+  <div class="start-ring"></div>
+  <div class="start-particles" id="start-particles"></div>
+
+  <div class="start-logo-wrap">
+    <div class="start-icon">ZANUM</div>
+    <div class="start-title">INTERVIEW<br><span>PRACTICE</span></div>
+    <div class="start-subtitle">Career Training Platform</div>
+
+    <div class="start-divider"></div>
+
+    <button class="start-btn" id="start-btn" onclick="handleStartBtn(event)">
+      <span id="start-btn-lbl">START</span>
+    </button>
+  </div>
+</div>
+
+<!-- ===================================================
+     GLOBAL HEADER
+=================================================== -->
+<header class="g-header">
+  <div class="g-logo">
+    <div class="g-logo-icon">ZANUM</div>
+    <div class="g-logo-text">
+      <div class="g-logo-title">Interview Practice</div>
+    </div>
+  </div>
+  <div class="g-header-right">
+    <div class="g-lang-badge">
+      <span class="g-lang-dot"></span>
+      <span id="g-lang-name">日本語</span>
+    </div>
+    <button class="g-home-btn" onclick="goHome()">← HOME</button>
+  </div>
+</header>
+
+<!-- ===================================================
+     MAIN CONTENT
+=================================================== -->
+<div class="main-content">
+  <div class="screen active" id="screen-main">
+
+    <div class="lang-bar" id="main-lang-bar">
+      <select class="lang-select" onchange="switchLang(this.value)">
+        <option value="ja" selected>日本語</option>
+        <option value="en">English</option>
+        <option value="ne">नेपाली</option>
+        <option value="vi">Tiếng Việt</option>
+        <option value="my">မြန်မာ</option>
+      </select>
+    </div>
+
+    <div class="user-wrap">
+      <div class="section-label has-ruby" id="u-label-industry">
+        <ruby>業種<rt>ぎょうしゅ</rt></ruby>を<ruby>選<rt>えら</rt></ruby>んでください
+      </div>
+      <div class="industry-grid" id="industry-grid"></div>
+
+      <!-- Q&A panel -->
+      <div id="qa-panel" style="display:none;">
+        <div class="progress-wrap">
+          <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+          <div class="progress-label" id="progress-label">1/1</div>
+        </div>
+        <div class="q-card">
+          <div class="q-num-bg" id="q-num-bg">01</div>
+          <div class="q-tag" id="q-tag">QUESTION</div>
+          <div class="q-text" id="q-text"></div>
+        </div>
+        <button class="ans-toggle" id="ans-toggle" onclick="toggleAnswer()">
+          <span id="ans-toggle-lbl">
+            <ruby>模範解答<rt>もはんかいとう</rt></ruby>を<ruby>見<rt>み</rt></ruby>る
+          </span>
+          <span class="toggle-icon">+</span>
+        </button>
+        <div class="ans-body" id="ans-body">
+          <div class="ans-inner" id="ans-inner"></div>
+        </div>
+        <div class="nav-row">
+          <button class="nav-btn" id="btn-prev" onclick="navigate(-1)">
+            ← <span id="lbl-prev">BACK</span>
+          </button>
+          <div class="nav-dots" id="nav-dots"></div>
+          <button class="nav-btn primary" id="btn-next" onclick="navigate(1)">
+            <span id="lbl-next">NEXT</span> →
+          </button>
+        </div>
+      </div>
+
+      <!-- Completion -->
+      <div class="completion" id="completion">
+        <span class="completion-icon">🎉</span>
+        <div class="completion-title" id="comp-title">COMPLETE!</div>
+        <div class="completion-sub" id="comp-sub">
+          <ruby>全<rt>すべ</rt></ruby>ての<ruby>質問<rt>しつもん</rt></ruby>を<ruby>練習<rt>れんしゅう</rt></ruby>しました！<br>
+          <ruby>本番<rt>ほんばん</rt></ruby>でも<ruby>自信<rt>じしん</rt></ruby>を<ruby>持<rt>も</rt></ruby>って！
+        </div>
+        <button class="restart-btn" onclick="restartPractice()">
+          ↺ <span id="lbl-restart">RETRY</span>
+        </button>
+      </div>
+
+      <div class="loading-wrap" id="user-loading" style="display:none;"><span class="spinner"></span></div>
+      <div class="no-q" id="no-q" style="display:none;">
+        <span id="no-q-lbl">この<ruby>業種<rt>ぎょうしゅ</rt></ruby>・<ruby>言語<rt>げんご</rt></ruby>の<ruby>質問<rt>しつもん</rt></ruby>はまだありません</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<button class="scroll-top" id="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+
+<!-- ===================================================
+     FOOTER
+=================================================== -->
+<footer class="g-footer">
+    <div class="footer-copy">© 2026 Reicher Rick INC. All rights reserved.</div>
+  </div>
+</footer>
+
+
+<script src="script/script.js"></script>
+</body>
+</html>
